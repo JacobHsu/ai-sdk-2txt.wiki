@@ -364,6 +364,11 @@ export function isSupportedImageType(
    
    使用 `StreamingTextResponse` 將 AI 模型的響應以流的形式返回給前端。
 
+在前端，useCompletion hook 接收流式響應並將結果存儲在 completion 狀態變數中。
+
+然後由於 Claude 的回應格式是 ▲描述▲文字，前端使用 split 方法將結果分割為描述和文字內容：
+pags.tsx `const [description, text] = completion.split("▲");`  
+
 ## 環境設定
 
 專案需要一個 Anthropic API 金鑰才能運行。設定步驟：
